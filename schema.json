@@ -5,6 +5,7 @@
   "timezone": "Asia/Shanghai",
   "frequency": "daily",
   "first_day": "2026-12-21",
+  "coverage": "首日为部分采集。请按日统计 status，missing 不计入观测数。固定池不代表全市场。",
   "universe": {
     "file": "items.csv",
     "initial_size": 3000,
