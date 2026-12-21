@@ -1,0 +1,30 @@
+{
+  "dataset": "CS2 Supply History | CS2 饰品存世量日快照",
+  "source": "https://www.steamdt.com/",
+  "source_field": "存世量",
+  "timezone": "Asia/Shanghai",
+  "frequency": "daily",
+  "first_day": "2026-12-21",
+  "universe": {
+    "file": "items.csv",
+    "initial_size": 3000,
+    "selection": "截至 2026-12-19 的 SteamDT 本地扫描样本共 45,654 条，按最近 30 个自然日已观测成交额之和降序，缺日按 0 计，同额按 typeVal 数值升序。包含贴纸。首批 3,000 件中有 1,050 件具备全部 30 天成交额记录。排名受采集覆盖限制。",
+    "membership": "固定池。新增品只追加，按 added_on 确定当日成员。早于加入日无记录。",
+    "typeVal": "字符串主键。部分值超过 JavaScript 安全整数范围，读取 CSV 时请显式指定字符串。",
+    "marketHashName": "Steam 市场英文名称，使用 UTF-8。",
+    "added_on": "首次纳入本数据集的北京时间日期。"
+  },
+  "observations": {
+    "path": "daily/YYYY/MM/YYYY-MM-DD.csv",
+    "key": ["file_date", "typeVal"],
+    "typeVal": "与 items.csv 关联的字符串。",
+    "observed_at": "实际观测时间 ISO 8601，含 +08:00。不是上游最后更新时刻。回测只可使用当时已观测到的数值。缺测留空。",
+    "supply": "公开页面展示的存世量原始整数，不是成交量、在售量或经验证的实际总量。缺测留空。",
+    "status": {
+      "ok": "页面显示正整数。",
+      "zero": "页面显示 0，可能未覆盖该品类，研究时建议视为未知。",
+      "missing": "未获得有效观测。未使用昨日数据、插值或 0 填充。"
+    },
+    "notes": "每天每件保留首次成功观测。不同饰品观测时间有差异。首日包含 975 条当日既有同名同 ID 正值观测。未发布的日期不代表零存量。"
+  }
+}
